@@ -1,102 +1,103 @@
-# Implementación Básica de una Aplicación Reactiva con Spring WebFlux
+# Basic Implementation of a Reactive Application with Spring WebFlux
 
-## Descripción
+## Description
 
-Este proyecto tiene como objetivo el desarrollo de una aplicación reactiva utilizando **Spring WebFlux** y **MongoDB**. La aplicación permite realizar operaciones relacionadas con un juego de **Blackjack**, como crear partidas, realizar jugadas, y gestionar el ranking de jugadores.
+The goal of this project is to develop a reactive application using **Spring WebFlux** and **MongoDB**. The application provides functionality for a **Blackjack** game, including creating games, playing rounds, and managing player rankings.
 
-## Funcionalidades Principales
+## Main Features
 
-### Implementación Básica
+### Basic Implementation
 
-- **Desarrollo de una aplicación reactiva** con Spring WebFlux, incluyendo la configuración de MongoDB reactiva.
-- **Gestión de excepciones global** mediante la implementación de un `GlobalExceptionHandler`.
-- **Configuración de bases de datos** para utilizar dos esquemas: MySQL y MongoDB.
-- **Pruebas unitarias** de al menos un controlador y un servicio utilizando **JUnit** y **Mockito**.
-- **Documentación automática** de la API utilizando **Swagger**.
+- **Development of a reactive application** using Spring WebFlux, including reactive MongoDB configuration.
+- **Global exception handling** through the implementation of a `GlobalExceptionHandler`.
+- **Database configuration** to work with two database systems: MySQL and MongoDB.
+- **Unit testing** of at least one controller and one service using **JUnit** and **Mockito**.
+- **Automatic API documentation** using **Swagger**.
 
-## Endpoints para el Juego de Blackjack
+## Blackjack Game Endpoints
 
-### Crear partida
+### Create a Game
 
-- **Método**: `POST`
-- **Descripción**: Crear una nueva partida de Blackjack.
+- **Method**: `POST`
+- **Description**: Creates a new Blackjack game.
 - **Endpoint**: `/game/new`
-- **Cuerpo de la solicitud**:
-  - `nombre`: Nombre del jugador.
-- **Respuesta exitosa**:
-  - Código `201 Created` con información sobre la partida creada.
+- **Request Body**:
+  - `nombre`: Player's name.
+- **Successful Response**:
+  - Status code `201 Created` with information about the newly created game.
 
-### Obtener detalles de partida
+### Get Game Details
 
-- **Método**: `GET`
-- **Descripción**: Obtiene los detalles de una partida específica de Blackjack.
+- **Method**: `GET`
+- **Description**: Retrieves the details of a specific Blackjack game.
 - **Endpoint**: `/game/{id}`
-- **Parámetros de entrada**: Identificador único de la partida (`id`).
-- **Respuesta exitosa**:
-  - Código `200 OK` con información detallada sobre la partida.
+- **Input Parameters**: Unique game identifier (`id`).
+- **Successful Response**:
+  - Status code `200 OK` with detailed information about the game.
 
-### Realizar jugada
+### Play a Game
 
-- **Método**: `POST`
-- **Descripción**: Realiza una jugada en una partida de Blackjack existente.
+- **Method**: `POST`
+- **Description**: Makes a move in an existing Blackjack game.
 - **Endpoint**: `/game/{id}/play`
-- **Parámetros de entrada**:
-  - `id`: Identificador único de la partida.
-  - `jugada`: Datos de la jugada (por ejemplo, tipos de jugada y cantidad apostada).
-- **Respuesta exitosa**:
-  - Código `200 OK` con el resultado de la jugada y el estado actual de la partida.
+- **Input Parameters**:
+  - `id`: Unique game identifier.
+  - `jugada`: Move details (e.g., move type and bet amount).
+- **Successful Response**:
+  - Status code `200 OK` with the result of the move and the current game state.
 
-### Eliminar partida
+### Delete a Game
 
-- **Método**: `DELETE`
-- **Descripción**: Elimina una partida de Blackjack existente.
+- **Method**: `DELETE`
+- **Description**: Deletes an existing Blackjack game.
 - **Endpoint**: `/game/{id}/delete`
-- **Parámetros de entrada**: Identificador único de la partida (`id`).
-- **Respuesta exitosa**:
-  - Código `204 No Content` si la partida se elimina correctamente.
+- **Input Parameters**: Unique game identifier (`id`).
+- **Successful Response**:
+  - Status code `204 No Content` if the game is successfully deleted.
 
-### Obtener ranking de jugadores
+### Get Player Rankings
 
-- **Método**: `GET`
-- **Descripción**: Obtiene el ranking de los jugadores basado en su rendimiento en las partidas de Blackjack.
+- **Method**: `GET`
+- **Description**: Retrieves player rankings based on their performance in Blackjack games.
 - **Endpoint**: `/ranking`
-- **Parámetros de entrada**: Ninguno.
-- **Respuesta exitosa**:
-  - Código `200 OK` con la lista de jugadores ordenada por su posición en el ranking y su puntaje.
+- **Input Parameters**: None.
+- **Successful Response**:
+  - Status code `200 OK` with a list of players sorted by ranking position and score.
 
-### Cambiar nombre del jugador
+### Update Player Name
 
-- **Método**: `PUT`
-- **Descripción**: Cambia el nombre de un jugador en una partida de Blackjack existente.
+- **Method**: `PUT`
+- **Description**: Updates a player's name in an existing Blackjack game.
 - **Endpoint**: `/player/{playerId}`
-- **Cuerpo de la solicitud**:
-  - `nombre`: Nuevo nombre del jugador.
-- **Parámetros de entrada**: `playerId`: Identificador único del jugador.
-- **Respuesta exitosa**:
-  - Código `200 OK` con información actualizada del jugador.
+- **Request Body**:
+  - `nombre`: New player name.
+- **Input Parameters**: `playerId`: Unique player identifier.
+- **Successful Response**:
+  - Status code `200 OK` with the updated player information.
 
 ---
 
-## Nivel 2: Dockerización de la Aplicación
+## Level 2: Dockerizing the Application
 
-Para dockerizar la aplicación, sigue los siguientes pasos:
+Follow these steps to dockerize the application:
 
-### Paso 1: Crear el archivo Dockerfile
+### Step 1: Create the Dockerfile
 
-Crea un archivo llamado `Dockerfile` en la raíz del proyecto con el siguiente contenido:
+Create a file named `Dockerfile` in the root directory of the project with the following content:
 
 ```dockerfile
-# Usa una imagen base oficial de OpenJDK
+# Use an official OpenJDK base image
 FROM openjdk:17-jdk-slim
 
-# Establece el directorio de trabajo
+# Set the working directory
 WORKDIR /app
 
-# Copia los archivos del proyecto a la imagen
+# Copy the project files into the image
 COPY target/*.jar app.jar
 
-# Expone el puerto que usará la aplicación
+# Expose the port used by the application
 EXPOSE 8080
 
-# Comando para ejecutar la aplicación
+# Command to run the application
 ENTRYPOINT ["java", "-jar", "app.jar"]
+```
